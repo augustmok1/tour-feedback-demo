@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tour Guide Feedback (Demo)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PGcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2Utd2lkdGg9JzUnPjxwYXRoIGQ9J002IDIwYzYuNS04IDEzLTggMTkuNSAwczEzIDggMTkuNSAwIDEzLTggMTMgMCcgc3Ryb2tlPScjRTU3MjAwJy8+PHBhdGggZD0nTTYgMzNjNi41LTggMTMtOCAxOS41IDBzMTMgOCAxOS41IDAgMTMtOCAxMyAwJyBzdHJva2U9JyMyMzJENEInLz48cGF0aCBkPSdNNiA0NmM2LjUtOCAxMy04IDE5LjUgMHMxMyA4IDE5LjUgMCAxMy04IDEzIDAnIHN0cm9rZT0nI0U1NzIwMCcvPjwvZz48L3N2Zz4=">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9Jy0xMCAtMTAgODQgODQnPjxyZWN0IHg9Jy0xMCcgeT0nLTEwJyB3aWR0aD0nODQnIGhlaWdodD0nODQnIGZpbGw9JyNmZmYnLz48ZyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS13aWR0aD0nNSc+PHBhdGggZD0nTTYgMjBjNi41LTggMTMtOCAxOS41IDBzMTMgOCAxOS41IDAgMTMtOCAxMyAwJyBzdHJva2U9JyNFNTcyMDAnLz48cGF0aCBkPSdNNiAzM2M2LjUtOCAxMy04IDE5LjUgMHMxMyA4IDE5LjUgMCAxMy04IDEzIDAnIHN0cm9rZT0nIzIzMkQ0QicvPjxwYXRoIGQ9J002IDQ2YzYuNS04IDEzLTggMTkuNSAwczEzIDggMTkuNSAwIDEzLTggMTMgMCcgc3Ryb2tlPScjRTU3MjAwJy8+PC9nPjwvc3ZnPg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,600;0,700;1,400;1,500;1,700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --navy:#232D4B; --navy-2:#2F3B60; --navy-line:#46527A; --navy-ink:#C3CCE0;
+  --orange:#E57200; --orange-ink:#A85400; --orange-wash:#FCEBD9;
+  --chalk:#EDF0F5; --paper:#FFFFFF; --ink:#1C2333; --ink-2:#535E73; --ink-3:#7E889B; --rule:#D6DBE5;
+  --display:'Libre Bodoni',Didot,'Bodoni 72',Georgia,serif;
+  --text:'Libre Franklin','Franklin Gothic Medium','Arial Narrow',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.55 var(--text);color:var(--ink);background:var(--chalk);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* ---------- sign-in ---------- */
+#signin{min-height:100vh;min-height:100dvh;background:var(--navy);color:#fff;display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);
+  padding:env(safe-area-inset-top,0) max(22px,env(safe-area-inset-right)) env(safe-area-inset-bottom,0) max(22px,env(safe-area-inset-left))}
+.si{align-self:center;justify-self:center;width:100%;max-width:600px;padding:56px 0 28px}
+.medal{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:30px}
+.medal img{width:52px;height:auto}
+.si h1{font:italic 700 clamp(40px,8.5vw,60px)/.98 var(--display);margin:0 0 16px;letter-spacing:-.01em}
+@media (min-width:700px){.si h1{white-space:nowrap}}
+.si .lede{margin:0 0 38px;color:var(--navy-ink);font-size:18px;line-height:1.55}
+.pin-label{display:block;font-weight:600;font-size:14px;margin-bottom:10px}
+.pin{display:flex;align-items:center;gap:7px}
+.pin input{flex:1 1 0;min-width:0;height:64px;border:1.5px solid var(--navy-line);background:var(--navy-2);border-radius:6px;text-align:center;
+  font:600 27px var(--text);color:#fff;text-transform:uppercase;caret-color:var(--orange);padding:0}
+.pin input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(229,114,0,.35)}
+.pin .dash{width:16px;height:2px;background:var(--navy-line);flex:none;margin:0 4px}
+.pin.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.remember{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font-size:14px;color:var(--navy-ink)}
+.remember input{width:18px;height:18px;accent-color:var(--orange);margin:0}
+.warn{margin:0 0 24px 28px;font-size:13px;color:#8D98B6}
+.go{appearance:none;border:0;background:var(--orange);color:#fff;font-weight:700;font-size:16px;letter-spacing:.01em;padding:16px 22px;border-radius:6px;width:100%;cursor:pointer}
+.go:hover{background:#F27E0A}
+.go[disabled]{opacity:.7;cursor:progress}
+.err{min-height:24px;margin:14px 0 0;color:#FFC48A;font-size:14px}
+.demo{margin:10px 0 0;padding:12px 14px;border:1px dashed var(--orange);border-radius:6px;font-size:14px;color:#fff}
+.demo b{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em}
+.si-foot{font-size:13px;color:#8D98B6;text-align:center;margin:0;padding:6px 0 24px}
+.serp-line{display:block;width:100%;height:58px}
+
+/* ---------- hero band ---------- */
+.band{background:var(--navy);color:#fff;position:relative}
+.topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:16px 24px 0}
+.topbar .medal{width:40px;height:40px;margin:0}
+.topbar .medal img{width:28px}
+.topbar .t{flex:1;font-size:14px;font-weight:600;color:var(--navy-ink)}
+.ghost{appearance:none;border:1px solid var(--navy-line);background:transparent;color:#fff;border-radius:6px;padding:8px 13px;font-size:14px;cursor:pointer}
+.ghost:hover{border-color:var(--orange)}
+.hero{max-width:1100px;margin:0 auto;padding:46px 24px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:end}
+.hello{font:italic 700 clamp(52px,8vw,96px)/.92 var(--display);margin:0 0 22px;letter-spacing:-.02em}
+.summary{font-size:19px;line-height:1.5;margin:0;max-width:34ch;color:var(--navy-ink)}
+.summary em{font:italic 700 1.35em/1 var(--display);color:var(--orange);font-style:italic}
+.figs{display:flex;flex-wrap:wrap;margin:30px 0 0;padding:0;list-style:none}
+.figs li{padding:0 22px 0 0;margin-right:22px;border-right:1px solid var(--navy-line)}
+.figs li:last-child{border-right:0;margin-right:0}
+.figs b{display:block;font:700 34px/1.05 var(--display);font-variant-numeric:lining-nums}
+.figs span{font-size:13px;color:var(--navy-ink)}
+.quote{margin:0;padding-left:24px;border-left:3px solid var(--orange)}
+.quote q{display:block;font:italic 400 clamp(23px,2.5vw,30px)/1.3 var(--display);quotes:none}
+.quote figcaption{margin-top:14px;font-size:14px;color:var(--navy-ink)}
+.serp-edge{display:block;width:100%;height:46px;margin-bottom:-1px}
+
+main{max-width:1100px;margin:0 auto;padding:8px 24px 90px}
+section.panel{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:28px 30px;margin-top:22px}
+h2{font:italic 700 34px/1.1 var(--display);margin:0 0 6px;color:var(--navy)}
+.sub{margin:0 0 18px;color:var(--ink-2);font-size:15px}
+
+
+/* reviews */
+.rv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:18px}
+.report-btn{appearance:none;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15px;padding:12px 18px;border-radius:6px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.report-btn small{font-weight:500;font-size:12px;color:var(--navy-ink)}
+.report-btn:hover{background:var(--navy-2)}
+.dist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.chip{appearance:none;border:1.5px solid var(--rule);background:var(--paper);border-radius:4px;padding:10px 12px 9px;text-align:left;cursor:pointer;min-width:0}
+.chip .top{display:flex;justify-content:space-between;align-items:baseline}
+.chip .r{font:700 20px/1 var(--display);color:var(--navy)}
+.chip .n{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.chip .track{height:5px;background:var(--chalk);margin-top:9px;border-radius:3px;overflow:hidden}
+.chip .fill{height:100%;background:var(--navy);border-radius:3px}
+.chip[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-wash)}
+.chip[aria-pressed="true"] .fill{background:var(--orange)}
+.chip:disabled{opacity:.45;cursor:default}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.filters select,.filters input[type=search]{border:1px solid var(--rule);background:var(--paper);border-radius:4px;padding:9px 11px;font-size:14px}
+.filters input[type=search]{flex:1 1 180px;min-width:150px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);cursor:pointer}
+.toggle input{width:17px;height:17px;accent-color:var(--navy);margin:0}
+.count{font-size:14px;color:var(--ink-2);margin:14px 0 2px}
+.linkish{appearance:none;border:0;background:none;color:var(--orange-ink);font-weight:600;font-size:14px;cursor:pointer;padding:0;text-decoration:underline}
+ol.list{list-style:none;margin:0;padding:0}
+.rv{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:6px 26px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.rv:last-child{border-bottom:0}
+.rv .when{font-size:14px;color:var(--ink-2);line-height:1.4}
+.rv .when b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.rv .c{margin:0;font:400 20px/1.5 var(--display);overflow-wrap:anywhere}
+.rv .c.none{font:italic 400 15px var(--text);color:var(--ink-3)}
+.rv .meta{margin-top:6px;font-size:13px;color:var(--ink-3)}
+.rv .side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.pips{display:flex;gap:4px;align-items:center}
+.pips i{width:10px;height:10px;border-radius:50%;background:var(--rule)}
+.pips i.on{background:var(--navy)}
+.pips.low i.on{background:var(--orange)}
+.pips span{font-size:13px;color:var(--ink-2);margin-left:6px;font-variant-numeric:tabular-nums}
+.inrep{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.inrep input{width:16px;height:16px;accent-color:var(--orange);margin:0}
+.more{display:block;margin:20px auto 0;appearance:none;border:1px solid var(--rule);background:var(--paper);border-radius:4px;padding:10px 18px;font-weight:600;cursor:pointer;color:var(--navy)}
+.empty{padding:36px 0;color:var(--ink-2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:6px;font-size:14px;z-index:30;max-width:90vw}
+
+@media (max-width:840px){
+  .hero{grid-template-columns:1fr;gap:34px;padding:34px 20px 30px}
+  .rv{grid-template-columns:1fr auto;gap:6px 14px}
+  .rv .when{grid-column:1;grid-row:1}.rv .side{grid-column:2;grid-row:1}.rv .body{grid-column:1/-1}
+}
+@media (max-width:540px){
+  main{padding:4px 12px 60px}
+  section.panel{padding:22px 16px}
+  .topbar{padding:14px 16px 0}
+  .figs li{padding-right:14px;margin-right:14px}
+  .figs b{font-size:28px}
+  .dist{grid-template-columns:repeat(5,minmax(54px,1fr));overflow-x:auto}
+  .chip{padding:8px 8px 7px}
+  .pin{gap:5px}
+  .pin input{height:52px;font-size:20px;border-radius:5px}
+  .pin .dash{width:8px;margin:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- printable report ---------- */
+#report{display:none}
+@media print{
+  @page{size:letter;margin:0}  /* zero margins = no browser-added URL, date or page title */
+  body{background:#fff}
+  #signin,#app,.toast{display:none!important}
+  #report{display:block;padding:0 0.6in;font:10.5pt/1.45 var(--text);color:#1C2333;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.rp-frame{width:100%;border-collapse:collapse}
+.rp-frame td{padding:0}
+.rp-sp{height:0.55in}  /* repeats at the top and bottom of every printed page */
+.rp-head{display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:2pt solid var(--orange)}
+.rp-head img{width:50px;height:auto}
+.rp-head .k{font-size:9.5pt;color:#535E73;line-height:1.35}
+.rp-name{font:italic 700 32pt/1 var(--display);color:var(--navy);margin:16px 0 4px}
+.rp-role{font-size:11pt;color:#535E73;margin:0 0 16px}
+.rp-stats{display:flex;gap:0;margin:0 0 18px;border:1pt solid #D6DBE5}
+.rp-stats div{flex:1;padding:12px 14px;border-right:1pt solid #D6DBE5}
+.rp-stats div:last-child{border-right:0}
+.rp-stats b{display:block;font:700 24pt/1.05 var(--display);color:var(--navy)}
+.rp-stats b small{font-size:13pt;color:#7E889B;font-weight:600}
+.rp-stats span{font-size:9pt;color:#535E73}
+.rp-cols{display:grid;grid-template-columns:2.1in 1fr;gap:26px}
+.rp h3{font:italic 700 14pt/1.2 var(--display);color:var(--navy);margin:0 0 10px}
+.rp-bar{display:grid;grid-template-columns:38px 1fr 22px;white-space:nowrap;align-items:center;gap:8px;font-size:9.5pt;margin-bottom:6px}
+.rp-bar .tr{height:8px;background:#EDF0F5;border-radius:2px;overflow:hidden}
+.rp-bar .fl{height:100%;background:var(--navy)}
+.rp-bar .v{text-align:right;color:#535E73;font-variant-numeric:tabular-nums}
+.rp-q{margin:0 0 10px;break-inside:avoid}
+.rp-q p{margin:0;font:italic 400 11.5pt/1.38 var(--display)}
+.rp-q span{display:block;font-size:8.5pt;color:#7E889B;margin-top:3px}
+.rp-foot{break-inside:avoid;margin-top:18px;padding-top:10px;border-top:1pt solid #D6DBE5;font-size:8pt;color:#7E889B;line-height:1.45}
+</style>
+</head>
+<body>
+
+<div id="signin">
+  <form class="si" id="si-form" autocomplete="off" novalidate>
+    <div class="medal"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PGcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2Utd2lkdGg9JzUnPjxwYXRoIGQ9J002IDIwYzYuNS04IDEzLTggMTkuNSAwczEzIDggMTkuNSAwIDEzLTggMTMgMCcgc3Ryb2tlPScjRTU3MjAwJy8+PHBhdGggZD0nTTYgMzNjNi41LTggMTMtOCAxOS41IDBzMTMgOCAxOS41IDAgMTMtOCAxMyAwJyBzdHJva2U9JyMyMzJENEInLz48cGF0aCBkPSdNNiA0NmM2LjUtOCAxMy04IDE5LjUgMHMxMyA4IDE5LjUgMCAxMy04IDEzIDAnIHN0cm9rZT0nI0U1NzIwMCcvPjwvZz48L3N2Zz4=" alt=""></div>
+    <h1>What your guests said</h1>
+    <p class="lede">Ratings and comments from visitors who named you on the tour feedback survey. Your PIN opens your page only.</p>
+    <label class="pin-label" for="p0">Your 8-character PIN</label>
+    <div class="pin" id="pin">
+      <input id="p0" maxlength="1" autocapitalize="characters" spellcheck="false" aria-label="PIN character 1">
+      <input maxlength="1" autocapitalize="characters" spellcheck="false" aria-label="PIN character 2">
+      <input maxlength="1" autocapitalize="characters" spellcheck="false" aria-label="PIN character 3">
+      <input maxlength="1" autocapitalize="characters" spellcheck="false" aria-label="PIN character 4">
+      <span class="dash" aria-hidden="true"></span>
+      <input maxlength="1" autocapitalize="characters" spellcheck="false" aria-label="PIN character 5">
+      <input maxlength="1" autocapitalize="characters" spellcheck="false" aria-label="PIN character 6">
+      <input maxlength="1" autocapitalize="characters" spellcheck="false" aria-label="PIN character 7">
+      <input maxlength="1" autocapitalize="characters" spellcheck="false" aria-label="PIN character 8">
+    </div>
+    <label class="remember"><input type="checkbox" id="remember"> Keep me signed in on this device</label>
+    <p class="warn">Leave this unticked on library or other shared computers.</p>
+    <button class="go" id="go" type="submit">Open my feedback</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="demo" id="demo" hidden></p>
+  </form>
+  <div>
+    <svg class="serp-line" viewBox="0 0 1200 58" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 29 C 75 4,150 4,225 29 S 375 54,450 29 S 600 4,675 29 S 825 54,900 29 S 1050 4,1125 29 S 1200 42,1200 42" fill="none" stroke="#E57200" stroke-width="2.5"/>
+    </svg>
+    <p class="si-foot" id="si-foot"></p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <div class="band">
+    <div class="topbar">
+      <div class="medal"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PGcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2Utd2lkdGg9JzUnPjxwYXRoIGQ9J002IDIwYzYuNS04IDEzLTggMTkuNSAwczEzIDggMTkuNSAwIDEzLTggMTMgMCcgc3Ryb2tlPScjRTU3MjAwJy8+PHBhdGggZD0nTTYgMzNjNi41LTggMTMtOCAxOS41IDBzMTMgOCAxOS41IDAgMTMtOCAxMyAwJyBzdHJva2U9JyMyMzJENEInLz48cGF0aCBkPSdNNiA0NmM2LjUtOCAxMy04IDE5LjUgMHMxMyA4IDE5LjUgMCAxMy04IDEzIDAnIHN0cm9rZT0nI0U1NzIwMCcvPjwvZz48L3N2Zz4=" alt=""></div>
+      <span class="t">Tour guide feedback</span>
+      <button class="ghost" id="signout" type="button">Sign out</button>
+    </div>
+    <div class="hero">
+      <div>
+        <h1 class="hello" id="hello"></h1>
+        <p class="summary" id="summary"></p>
+        <ul class="figs" id="figs"></ul>
+      </div>
+      <figure class="quote" id="quote" hidden>
+        <q id="quote-q"></q>
+        <figcaption id="quote-cap"></figcaption>
+      </figure>
+    </div>
+    <svg class="serp-edge" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 46 L0 23 C 75 0,150 0,225 23 S 375 46,450 23 S 600 0,675 23 S 825 46,900 23 S 1050 0,1125 23 S 1200 30,1200 30 L1200 46 Z" fill="#EDF0F5"/>
+    </svg>
+  </div>
+
+  <main>
+
+    <section class="panel" aria-labelledby="rv-h">
+      <div class="rv-head">
+        <div>
+          <h2 id="rv-h">Guest comments</h2>
+          <p class="sub" style="margin:0">Tap a rating to filter. Tick “In report” on the comments you want employers to see.</p>
+        </div>
+        <button class="report-btn" id="report-btn" type="button">Download PDF report<small id="report-n"></small></button>
+      </div>
+      <div class="dist" id="dist" role="group" aria-label="Filter by rating"></div>
+      <div class="filters">
+        <input type="search" id="q" placeholder="Search comments" aria-label="Search comments">
+        <select id="f-month" aria-label="Month"></select>
+        <select id="f-time" aria-label="Tour time"></select>
+        <select id="f-sort" aria-label="Sort">
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+          <option value="hi">Highest rated</option>
+          <option value="lo">Lowest rated</option>
+        </select>
+        <label class="toggle"><input type="checkbox" id="f-cmt" checked> Only with comments</label>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ol class="list" id="list"></ol>
+      <button class="more" id="more" type="button" hidden>Show more</button>
+    </section>
+  </main>
+</div>
+
+<div id="report" class="rp"></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+const PAYLOAD = {"salt": "Xbk38CkVI0DJaw8ZUojyiA==", "iter": 600000, "asof": "2026-11-04", "demo": "DEMO-TOUR", "vault": {"1dbc7c48491e0f74677642adcb0632a4": {"iv": "dfP1sFtweryFzeX2", "ct": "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"}}};
+const STORE_PIN = 'uva-tour-feedback-pin', STORE_SEL = 'uva-tour-feedback-report:';
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS_L = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const parseD = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const fmtD = s => { const d = parseD(s); return `${MONTHS[d.getMonth()]} ${d.getDate()}`; };
+const fmtLong = s => { const d = parseD(s); return `${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}`; };
+const fmtFull = s => { const d = parseD(s); return `${MONTHS_L[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
+const timeKey = t => { const m = /(\d+):(\d+)\s*(AM|PM)/i.exec(t||''); if (!m) return 0; let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12; return h*60 + +m[2]; };
+const first = n => n.split(' ')[0];
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function store(fn) { try { return fn(window.localStorage); } catch (e) { return null; } }
+let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2800); }
+
+/* ---------------- sign-in ---------------- */
+$('#si-foot').textContent = `Includes guest responses through ${fmtFull(PAYLOAD.asof)}.`;
+if (PAYLOAD.demo) {
+  const d = $('#demo'); d.hidden = false;
+  d.append('Demo with a fictional guide and made-up reviews. Use PIN ', el('b','',PAYLOAD.demo), '.');
+  $('#si-foot').textContent = 'Demo data only. No real guest feedback is included.';
+}
+const boxes = [...document.querySelectorAll('#pin input')];
+function fillFrom(i, text) {
+  const chars = text.toUpperCase().replace(/[^A-Z0-9]/g, '').split('');
+  let k = i; for (; k < boxes.length && chars.length; k++) boxes[k].value = chars.shift();
+  boxes[Math.min(k, boxes.length-1)].focus();
+  return k;
+}
+boxes.forEach((b, i) => {
+  b.addEventListener('input', () => { const v = b.value; b.value = ''; if (v && fillFrom(i, v) >= boxes.length) $('#go').focus(); });
+  b.addEventListener('keydown', e => {
+    if (e.key === 'Backspace' && !b.value && i > 0) { boxes[i-1].value = ''; boxes[i-1].focus(); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' && i > 0) boxes[i-1].focus();
+    else if (e.key === 'ArrowRight' && i < boxes.length-1) boxes[i+1].focus();
+  });
+  b.addEventListener('paste', e => { e.preventDefault(); if (fillFrom(i, (e.clipboardData || window.clipboardData).getData('text')) >= boxes.length) $('#go').focus(); });
+  b.addEventListener('focus', () => b.select());
+});
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const hex = buf => [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2,'0')).join('');
+async function unlock(pin) {
+  const norm = pin.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({name:'PBKDF2', salt:b64(PAYLOAD.salt), iterations:PAYLOAD.iter, hash:'SHA-256'}, base, 384);
+  const blob = PAYLOAD.vault[hex(bits.slice(0,16))];
+  if (!blob) return null;
+  const key = await crypto.subtle.importKey('raw', bits.slice(16), 'AES-GCM', false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(blob.iv)}, key, b64(blob.ct));
+  return JSON.parse(new TextDecoder().decode(pt).trim());
+}
+$('#si-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pin = boxes.map(b => b.value).join(''), err = $('#err'), go = $('#go');
+  if (pin.length < boxes.length) { err.textContent = `Enter all ${boxes.length} characters of your PIN.`; boxes.find(b => !b.value).focus(); return; }
+  go.disabled = true; go.textContent = 'Checking your PIN…'; err.textContent = '';
+  try {
+    const data = await unlock(pin);
+    if (!data) {
+      err.textContent = 'That PIN doesn’t match any guide. Check each character and try again. PINs never use O, I or L.';
+      const p = $('#pin'); p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake');
+      boxes.forEach(b => b.value = ''); boxes[0].focus(); return;
+    }
+    if ($('#remember').checked) store(s => s.setItem(STORE_PIN, pin)); else store(s => s.removeItem(STORE_PIN));
+    show(data);
+  } catch (ex) { err.textContent = 'This browser couldn’t open the page. Use an up-to-date Chrome, Safari, Edge or Firefox.'; }
+  finally { go.disabled = false; go.textContent = 'Open my feedback'; }
+});
+$('#signout').addEventListener('click', () => {
+  store(s => s.removeItem(STORE_PIN)); boxes.forEach(b => b.value = '');
+  $('#app').hidden = true; $('#signin').hidden = false; document.title = 'Tour Guide Feedback'; scrollTo(0,0); boxes[0].focus();
+});
+
+/* ---------------- dashboard ---------------- */
+let D, shown = 20, inReport = new Set();
+const F = { ratings:new Set(), month:'', time:'', sort:'new', cmt:true, q:'' };
+const rated = () => D.reviews.filter(r => r.r != null);
+const avg = a => a.length ? a.reduce((s,r) => s + r.r, 0) / a.length : null;
+const rkey = r => `${r.d}|${r.t}|${(r.c||'').slice(0,40)}`;
+
+function show(data) {
+  D = data; D.reviews.forEach((r, i) => r.i = i);
+  const saved = store(s => s.getItem(STORE_SEL + D.name));
+  if (saved) { const keys = new Set(JSON.parse(saved)); D.reviews.forEach(r => { if (keys.has(rkey(r))) inReport.add(r.i); }); }
+  else defaultReport();
+  $('#signin').hidden = true; $('#app').hidden = false;
+  document.title = `${first(D.name)}’s tour feedback`; scrollTo(0,0);
+  renderHero(); buildFilters(); renderList(); updateReportBtn();
+}
+function defaultReport() {
+  inReport = new Set(D.reviews.filter(r => r.c && r.r === 5 && r.c.length >= 30)
+    .sort((a,b) => b.c.length - a.c.length).slice(0, 5).map(r => r.i));
+}
+function saveSel() { store(s => s.setItem(STORE_SEL + D.name, JSON.stringify([...inReport].map(i => rkey(D.reviews[i]))))); }
+function updateReportBtn() { const n = inReport.size; $('#report-n').textContent = `${n} comment${n===1?'':'s'} selected`; }
+
+function renderHero() {
+  const R = rated(), a = avg(R), withC = D.reviews.filter(r => r.c).length, fives = R.filter(r => r.r === 5).length;
+  $('#hello').textContent = `Hi, ${first(D.name)}.`;
+  const s = $('#summary'), figs = $('#figs'); s.textContent = ''; figs.textContent = '';
+  if (!R.length) {
+    s.textContent = 'No guest responses have named you yet. Reviews show up here once guests write your name on the survey, so remind your group at the end of your tour.';
+    $('#quote').hidden = true; return;
+  }
+  s.append('Guests rated your tours ', el('em', '', a.toFixed(2)), ` out of 5 across ${R.length} response${R.length>1?'s':''} since ${fmtD(D.reviews[0].d)}.`);
+  [[R.length, 'Responses'], [Math.round(100*fives/R.length) + '%', 'Rated 5 of 5'], [withC, 'With comments']]
+    .forEach(([v,l]) => { const li = el('li'); li.append(el('b','',v), el('span','',l)); figs.append(li); });
+  const pool = D.reviews.filter(r => r.c && r.r >= 5 && r.c.length >= 40 && r.c.length <= 240);
+  const pick = pool.length ? pool[pool.length-1] : D.reviews.filter(r => r.c && r.r >= 4).pop();
+  $('#quote').hidden = !pick;
+  if (pick) { $('#quote-q').textContent = `“${pick.c}”`; $('#quote-cap').textContent = `Guest on your ${fmtLong(pick.d)}, ${pick.t} tour`; }
+}
+
+
+function buildFilters() {
+  const dist = $('#dist'); dist.textContent = '';
+  const R = rated(), max = Math.max(1, ...[1,2,3,4,5].map(s => R.filter(r => r.r === s).length));
+  [5,4,3,2,1].forEach(s => {
+    const n = R.filter(r => r.r === s).length, b = el('button','chip');
+    b.type = 'button'; b.disabled = !n; b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label', `${s} out of 5: ${n} responses`);
+    const top = el('div','top'); top.append(el('span','r',`${s}`), el('span','n',`${n}`));
+    const tr = el('div','track'), fi = el('div','fill'); fi.style.width = (100*n/max) + '%'; tr.append(fi);
+    b.append(top, tr);
+    b.onclick = () => { F.ratings.has(s) ? F.ratings.delete(s) : F.ratings.add(s); b.setAttribute('aria-pressed', F.ratings.has(s)); shown = 20; renderList(); };
+    dist.append(b);
+  });
+  const fm = $('#f-month'); fm.textContent = ''; fm.append(new Option('All months',''));
+  [...new Set(D.reviews.map(r => r.d.slice(0,7)))].forEach(k => fm.append(new Option(`${MONTHS_L[+k.slice(5)-1]} ${k.slice(0,4)}`, k)));
+  const ft = $('#f-time'); ft.textContent = ''; ft.append(new Option('All tour times',''));
+  [...new Set(D.reviews.map(r => r.t))].sort((a,b) => timeKey(a)-timeKey(b)).forEach(t => ft.append(new Option(`${t} tours`, t)));
+}
+$('#f-month').onchange = e => { F.month = e.target.value; shown = 20; renderList(); };
+$('#f-time').onchange = e => { F.time = e.target.value; shown = 20; renderList(); };
+$('#f-sort').onchange = e => { F.sort = e.target.value; renderList(); };
+$('#f-cmt').onchange = e => { F.cmt = e.target.checked; shown = 20; renderList(); };
+let qt; $('#q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { F.q = e.target.value.trim().toLowerCase(); shown = 20; renderList(); }, 150); };
+$('#more').onclick = () => { shown += 20; renderList(); };
+
+const chrono = (a,b) => a.d.localeCompare(b.d) || timeKey(a.t) - timeKey(b.t);
+function filtered() {
+  const out = D.reviews.filter(r => (!F.ratings.size || F.ratings.has(r.r)) && (!F.month || r.d.startsWith(F.month)) &&
+    (!F.time || r.t === F.time) && (!F.cmt || r.c) && (!F.q || (r.c||'').toLowerCase().includes(F.q)));
+  const cmp = {new:(a,b) => -chrono(a,b), old:chrono, hi:(a,b) => (b.r??0)-(a.r??0) || -chrono(a,b), lo:(a,b) => (a.r??9)-(b.r??9) || -chrono(a,b)}[F.sort];
+  return out.sort(cmp);
+}
+function pips(r) {
+  const w = el('div', 'pips' + (r != null && r <= 3 ? ' low' : ''));
+  if (r == null) { w.append(el('span','','No rating')); return w; }
+  for (let k = 1; k <= 5; k++) w.append(el('i', k <= r ? 'on' : ''));
+  w.append(el('span','',`${r}/5`)); return w;
+}
+function renderList() {
+  const L = filtered(), list = $('#list'), cnt = $('#count'); list.textContent = '';
+  cnt.textContent = `Showing ${Math.min(shown, L.length)} of ${L.length} matching response${L.length===1?'':'s'} (${D.reviews.length} total). `;
+  if (F.ratings.size || F.month || F.time || F.q || !F.cmt) { const c = el('button','linkish','Reset filters'); c.type = 'button'; c.onclick = resetFilters; cnt.append(c); }
+  if (!L.length) { list.append(el('li','empty', D.reviews.length ? 'No responses match these filters. Try another rating or month, or turn off “Only with comments”.' : 'No guest responses have named you yet.')); $('#more').hidden = true; return; }
+  L.slice(0, shown).forEach(r => {
+    const li = el('li','rv');
+    const when = el('div','when'); when.append(el('b','',fmtLong(r.d)), `${r.t} tour`);
+    const body = el('div','body'); body.append(el('p', 'c' + (r.c ? '' : ' none'), r.c ? `“${r.c}”` : 'Rating only, no comment'));
+    if (r.w && r.w.length) body.append(el('div','meta',`Co-led with ${r.w.join(' and ')}`));
+    const side = el('div','side'); side.append(pips(r.r));
+    if (r.c) {
+      const lab = el('label','inrep'), cb = el('input'); cb.type = 'checkbox'; cb.checked = inReport.has(r.i);
+      cb.onchange = () => { cb.checked ? inReport.add(r.i) : inReport.delete(r.i); saveSel(); updateReportBtn(); };
+      lab.append(cb, 'In report'); side.append(lab);
+    }
+    li.append(when, body, side); list.append(li);
+  });
+  $('#more').hidden = L.length <= shown;
+}
+function resetFilters() {
+  F.ratings.clear(); F.month = F.time = F.q = ''; F.cmt = true; shown = 20;
+  $('#q').value = ''; $('#f-cmt').checked = true; $('#f-month').value = ''; $('#f-time').value = '';
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed','false')); renderList();
+}
+
+/* ---------------- PDF report (browser print → Save as PDF) ---------------- */
+function term(d0, d1) {
+  const a = parseD(d0), b = parseD(d1), season = m => m <= 4 ? 'Spring' : m <= 6 ? 'Summer' : 'Fall';
+  const s1 = `${season(a.getMonth())} ${a.getFullYear()}`, s2 = `${season(b.getMonth())} ${b.getFullYear()}`;
+  return s1 === s2 ? s1 : `${s1} to ${s2}`;
+}
+function buildReport() {
+  const host = $('#report'); host.textContent = '';
+  // A table whose empty header and footer rows repeat on every printed page gives each page its margins.
+  const frame = el('table','rp-frame'), th = el('thead'), tb = el('tbody'), tf = el('tfoot');
+  const spacer = () => { const tr = el('tr'), td = el('td'); td.append(el('div','rp-sp')); tr.append(td); return tr; };
+  th.append(spacer()); tf.append(spacer());
+  const body = el('tr'), rp = el('td'); body.append(rp); tb.append(body); frame.append(th, tb, tf); host.append(frame);
+  const R = rated(), a = avg(R);
+  const fives = R.filter(r => r.r === 5).length;
+  const head = el('div','rp-head'), img = el('img'); img.src = document.querySelector('.medal img').src; img.alt = '';
+  const k = el('div','k'); k.append(PAYLOAD.demo ? 'Tour guide feedback report: DEMO WITH FICTIONAL DATA' : 'Tour guide feedback report', el('br'), 'Admission tour guide program (demo)');
+  head.append(img, k); rp.append(head);
+  rp.append(el('div','rp-name', D.name.replace(/\.$/, '.')), el('p','rp-role', `Admission tour guide, ${term(D.reviews[0]?.d || D.asof, D.asof)}`));
+  const st = el('div','rp-stats');
+  [[a != null ? a.toFixed(2) : '–', 'Average tour rating', ' / 5'], [R.length, 'Guest responses'], [R.length ? Math.round(100*fives/R.length) + '%' : '–', 'Rated 5 of 5 (excellent)']]
+    .forEach(([v,l,suf]) => { const d = el('div'), b = el('b','',v); if (suf) b.append(el('small','',suf)); d.append(b, el('span','',l)); st.append(d); });
+  rp.append(st);
+  const cols = el('div','rp-cols'), left = el('div'), right = el('div');
+  left.append(el('h3','','Rating breakdown'));
+  const max = Math.max(1, ...[1,2,3,4,5].map(s => R.filter(r => r.r === s).length));
+  [5,4,3,2,1].forEach(s => { const n = R.filter(r => r.r === s).length, row = el('div','rp-bar'), tr = el('div','tr'), fl = el('div','fl');
+    fl.style.width = (100*n/max) + '%'; tr.append(fl); row.append(el('span','',`${s} of 5`), tr, el('span','v',n)); left.append(row); });
+  right.append(el('h3','','What guests said'));
+  const picks = D.reviews.filter(r => inReport.has(r.i)).sort((x,y) => -chrono(x,y));
+  if (!picks.length) right.append(el('p','', 'No comments selected.'));
+  picks.forEach(r => { const q = el('div','rp-q'); q.append(el('p','',`“${r.c}”`), el('span','',`Guest on the ${fmtFull(r.d)} tour${r.r != null ? `, rated ${r.r} of 5` : ''}`)); right.append(q); });
+  cols.append(left, right); rp.append(cols);
+  const today = iso(new Date());
+  if (PAYLOAD.demo) { rp.append(el('div','rp-foot', `Demo report. The guide and every review are fictional, created to show how the portal works. Generated ${fmtFull(iso(new Date()))}.`)); return; }
+  rp.append(el('div','rp-foot', `Source: the Welcome & Tour Feedback Survey that visitors complete after a UVA admission tour, ${fmtFull(D.reviews[0]?.d || D.asof)} to ${fmtFull(D.asof)}. ` +
+    `Counts include every response naming this guide. The guide chose which comments to show. Generated ${fmtFull(today)}.`));
+}
+$('#report-btn').onclick = () => {
+  buildReport();
+  const prev = document.title; document.title = `${D.name.replace(/[^A-Za-z]+/g,'_').replace(/_$/,'')}_Tour_Feedback_Report`;
+  toast('In the print window, choose “Save as PDF” as the destination.');
+  setTimeout(() => { try { window.print(); } catch (e) {} document.title = prev; }, 350);
+};
+
+/* ---------------- boot ---------------- */
+(async () => {
+  const saved = store(s => s.getItem(STORE_PIN));
+  if (saved) { $('#remember').checked = true; try { const d = await unlock(saved); if (d) { show(d); return; } } catch (e) {} store(s => s.removeItem(STORE_PIN)); }
+  boxes[0].focus();
+})();
+</script>
+</body>
+</html>
