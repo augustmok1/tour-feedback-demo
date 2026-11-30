@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tour Guide Feedback Portal (Demo)">
+<meta property="og:description" content="Private, PIN-protected feedback pages for admission tour guides. Demo with a fictional guide; PIN DEMO-TOUR.">
+<meta property="og:url" content="https://augustmok1.github.io/tour-feedback-demo/">
+<meta property="og:image" content="https://augustmok1.github.io/tour-feedback-demo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <title>Tour Guide Feedback (Demo)</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PGcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2Utd2lkdGg9JzUnPjxwYXRoIGQ9J002IDIwYzYuNS04IDEzLTggMTkuNSAwczEzIDggMTkuNSAwIDEzLTggMTMgMCcgc3Ryb2tlPScjRTU3MjAwJy8+PHBhdGggZD0nTTYgMzNjNi41LTggMTMtOCAxOS41IDBzMTMgOCAxOS41IDAgMTMtOCAxMyAwJyBzdHJva2U9JyMyMzJENEInLz48cGF0aCBkPSdNNiA0NmM2LjUtOCAxMy04IDE5LjUgMHMxMyA4IDE5LjUgMCAxMy04IDEzIDAnIHN0cm9rZT0nI0U1NzIwMCcvPjwvZz48L3N2Zz4=">
@@ -88,6 +96,11 @@ h2{font:italic 700 34px/1.1 var(--display);margin:0 0 6px;color:var(--navy)}
 .report-btn{appearance:none;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15px;padding:12px 18px;border-radius:6px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
 .report-btn small{font-weight:500;font-size:12px;color:var(--navy-ink)}
 .report-btn:hover{background:var(--navy-2)}
+.rv-head > div:first-child{flex:1 1 360px;min-width:0}
+.report-box{display:flex;flex-direction:column;gap:6px;flex:0 1 auto}
+.report-box label{font-size:13px;font-weight:600;color:var(--ink-2)}
+.report-row{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.report-row input{border:1px solid var(--rule);border-radius:6px;padding:10px 12px;font-size:15px;min-width:0;width:220px;background:#fff}
 .dist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}
 .chip{appearance:none;border:1.5px solid var(--rule);background:var(--paper);border-radius:4px;padding:10px 12px 9px;text-align:left;cursor:pointer;min-width:0}
 .chip .top{display:flex;justify-content:space-between;align-items:baseline}
@@ -159,7 +172,9 @@ ol.list{list-style:none;margin:0;padding:0}
 .rp-head img{width:50px;height:auto}
 .rp-head .k{font-size:9.5pt;color:#535E73;line-height:1.35}
 .rp-name{font:italic 700 32pt/1 var(--display);color:var(--navy);margin:16px 0 4px}
-.rp-role{font-size:11pt;color:#535E73;margin:0 0 16px}
+.rp-role{font-size:11pt;color:#535E73;margin:0 0 20px}
+.rp h3.rp-count{margin:0 0 14px;padding-top:16px;border-top:1pt solid #D6DBE5}
+.rp-list{max-width:6.2in}
 .rp-stats{display:flex;gap:0;margin:0 0 18px;border:1pt solid #D6DBE5}
 .rp-stats div{flex:1;padding:12px 14px;border-right:1pt solid #D6DBE5}
 .rp-stats div:last-child{border-right:0}
@@ -172,8 +187,8 @@ ol.list{list-style:none;margin:0;padding:0}
 .rp-bar .tr{height:8px;background:#EDF0F5;border-radius:2px;overflow:hidden}
 .rp-bar .fl{height:100%;background:var(--navy)}
 .rp-bar .v{text-align:right;color:#535E73;font-variant-numeric:tabular-nums}
-.rp-q{margin:0 0 10px;break-inside:avoid}
-.rp-q p{margin:0;font:italic 400 11.5pt/1.38 var(--display)}
+.rp-q{margin:0 0 16px;break-inside:avoid}
+.rp-q p{margin:0;font:italic 400 13pt/1.4 var(--display)}
 .rp-q span{display:block;font-size:8.5pt;color:#7E889B;margin-top:3px}
 .rp-foot{break-inside:avoid;margin-top:18px;padding-top:10px;border-top:1pt solid #D6DBE5;font-size:8pt;color:#7E889B;line-height:1.45}
 </style>
@@ -242,19 +257,17 @@ ol.list{list-style:none;margin:0;padding:0}
           <h2 id="rv-h">Guest comments</h2>
           <p class="sub" style="margin:0">Tap a rating to filter. Tick “In report” on the comments you want employers to see.</p>
         </div>
-        <button class="report-btn" id="report-btn" type="button">Download PDF report<small id="report-n"></small></button>
+        <div class="report-box">
+          <label for="rp-name-in">Name on your report</label>
+          <div class="report-row">
+            <input id="rp-name-in" autocomplete="name" spellcheck="false">
+            <button class="report-btn" id="report-btn" type="button">Download PDF report<small id="report-n"></small></button>
+          </div>
+        </div>
       </div>
       <div class="dist" id="dist" role="group" aria-label="Filter by rating"></div>
       <div class="filters">
         <input type="search" id="q" placeholder="Search comments" aria-label="Search comments">
-        <select id="f-month" aria-label="Month"></select>
-        <select id="f-time" aria-label="Tour time"></select>
-        <select id="f-sort" aria-label="Sort">
-          <option value="new">Newest first</option>
-          <option value="old">Oldest first</option>
-          <option value="hi">Highest rated</option>
-          <option value="lo">Lowest rated</option>
-        </select>
         <label class="toggle"><input type="checkbox" id="f-cmt" checked> Only with comments</label>
       </div>
       <p class="count" id="count" aria-live="polite"></p>
@@ -268,8 +281,9 @@ ol.list{list-style:none;margin:0;padding:0}
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
-const PAYLOAD = {"salt": "Xbk38CkVI0DJaw8ZUojyiA==", "iter": 600000, "asof": "2026-11-04", "demo": "DEMO-TOUR", "vault": {"1dbc7c48491e0f74677642adcb0632a4": {"iv": "dfP1sFtweryFzeX2", "ct": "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"}}};
-const STORE_PIN = 'uva-tour-feedback-pin', STORE_SEL = 'uva-tour-feedback-report:';
+const PAYLOAD = {"salt": "UWIV4SPKyruZREF1LWDEnA==", "iter": 600000, "asof": "2026-11-04", "demo": "DEMO-TOUR", "vault": {"cf8c32245eaf7c564392e1be02b4d3d2": {"iv": "wzLtB4cIKRAIsuiL", "ct": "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"}}};
+const RP_ORG = 'Admission Intern Program (demo)';
+const STORE_PIN = 'uva-tour-feedback-pin', STORE_SEL = 'uva-tour-feedback-report:', STORE_NAME = 'uva-tour-feedback-name:';
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -357,6 +371,8 @@ function show(data) {
   else defaultReport();
   $('#signin').hidden = true; $('#app').hidden = false;
   document.title = `${first(D.name)}’s tour feedback`; scrollTo(0,0);
+  const nm = $('#rp-name-in'); nm.value = store(s => s.getItem(STORE_NAME + D.name)) || D.name;
+  nm.oninput = () => store(s => s.setItem(STORE_NAME + D.name, nm.value.trim()));
   renderHero(); buildFilters(); renderList(); updateReportBtn();
 }
 function defaultReport() {
@@ -364,7 +380,10 @@ function defaultReport() {
     .sort((a,b) => b.c.length - a.c.length).slice(0, 5).map(r => r.i));
 }
 function saveSel() { store(s => s.setItem(STORE_SEL + D.name, JSON.stringify([...inReport].map(i => rkey(D.reviews[i]))))); }
-function updateReportBtn() { const n = inReport.size; $('#report-n').textContent = `${n} comment${n===1?'':'s'} selected`; }
+function updateReportBtn() {
+  const n = inReport.size;
+  $('#report-n').textContent = n === 0 ? 'No comments selected' : n <= 6 ? `${n} selected, fits on one page` : `${n} selected, runs past one page`;
+}
 
 function renderHero() {
   const R = rated(), a = avg(R), withC = D.reviews.filter(r => r.c).length, fives = R.filter(r => r.r === 5).length;
@@ -396,14 +415,7 @@ function buildFilters() {
     b.onclick = () => { F.ratings.has(s) ? F.ratings.delete(s) : F.ratings.add(s); b.setAttribute('aria-pressed', F.ratings.has(s)); shown = 20; renderList(); };
     dist.append(b);
   });
-  const fm = $('#f-month'); fm.textContent = ''; fm.append(new Option('All months',''));
-  [...new Set(D.reviews.map(r => r.d.slice(0,7)))].forEach(k => fm.append(new Option(`${MONTHS_L[+k.slice(5)-1]} ${k.slice(0,4)}`, k)));
-  const ft = $('#f-time'); ft.textContent = ''; ft.append(new Option('All tour times',''));
-  [...new Set(D.reviews.map(r => r.t))].sort((a,b) => timeKey(a)-timeKey(b)).forEach(t => ft.append(new Option(`${t} tours`, t)));
 }
-$('#f-month').onchange = e => { F.month = e.target.value; shown = 20; renderList(); };
-$('#f-time').onchange = e => { F.time = e.target.value; shown = 20; renderList(); };
-$('#f-sort').onchange = e => { F.sort = e.target.value; renderList(); };
 $('#f-cmt').onchange = e => { F.cmt = e.target.checked; shown = 20; renderList(); };
 let qt; $('#q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { F.q = e.target.value.trim().toLowerCase(); shown = 20; renderList(); }, 150); };
 $('#more').onclick = () => { shown += 20; renderList(); };
@@ -443,7 +455,7 @@ function renderList() {
 }
 function resetFilters() {
   F.ratings.clear(); F.month = F.time = F.q = ''; F.cmt = true; shown = 20;
-  $('#q').value = ''; $('#f-cmt').checked = true; $('#f-month').value = ''; $('#f-time').value = '';
+  $('#q').value = ''; $('#f-cmt').checked = true;
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed','false')); renderList();
 }
 
@@ -463,31 +475,24 @@ function buildReport() {
   const R = rated(), a = avg(R);
   const fives = R.filter(r => r.r === 5).length;
   const head = el('div','rp-head'), img = el('img'); img.src = document.querySelector('.medal img').src; img.alt = '';
-  const k = el('div','k'); k.append(PAYLOAD.demo ? 'Tour guide feedback report: DEMO WITH FICTIONAL DATA' : 'Tour guide feedback report', el('br'), 'Admission tour guide program (demo)');
+  const k = el('div','k'); k.append(PAYLOAD.demo ? 'Guest feedback report: DEMO WITH FICTIONAL DATA' : 'Guest feedback report', el('br'), RP_ORG);
   head.append(img, k); rp.append(head);
-  rp.append(el('div','rp-name', D.name.replace(/\.$/, '.')), el('p','rp-role', `Admission tour guide, ${term(D.reviews[0]?.d || D.asof, D.asof)}`));
-  const st = el('div','rp-stats');
-  [[a != null ? a.toFixed(2) : '–', 'Average tour rating', ' / 5'], [R.length, 'Guest responses'], [R.length ? Math.round(100*fives/R.length) + '%' : '–', 'Rated 5 of 5 (excellent)']]
-    .forEach(([v,l,suf]) => { const d = el('div'), b = el('b','',v); if (suf) b.append(el('small','',suf)); d.append(b, el('span','',l)); st.append(d); });
-  rp.append(st);
-  const cols = el('div','rp-cols'), left = el('div'), right = el('div');
-  left.append(el('h3','','Rating breakdown'));
-  const max = Math.max(1, ...[1,2,3,4,5].map(s => R.filter(r => r.r === s).length));
-  [5,4,3,2,1].forEach(s => { const n = R.filter(r => r.r === s).length, row = el('div','rp-bar'), tr = el('div','tr'), fl = el('div','fl');
-    fl.style.width = (100*n/max) + '%'; tr.append(fl); row.append(el('span','',`${s} of 5`), tr, el('span','v',n)); left.append(row); });
-  right.append(el('h3','','What guests said'));
+  rp.append(el('div','rp-name', reportName()), el('p','rp-role', `Admission Intern, ${term(D.reviews[0]?.d || D.asof, D.asof)}`));
+  rp.append(el('h3','rp-count','What guests said'));
   const picks = D.reviews.filter(r => inReport.has(r.i)).sort((x,y) => -chrono(x,y));
-  if (!picks.length) right.append(el('p','', 'No comments selected.'));
-  picks.forEach(r => { const q = el('div','rp-q'); q.append(el('p','',`“${r.c}”`), el('span','',`Guest on the ${fmtFull(r.d)} tour${r.r != null ? `, rated ${r.r} of 5` : ''}`)); right.append(q); });
-  cols.append(left, right); rp.append(cols);
+  const list = el('div','rp-list');
+  if (!picks.length) list.append(el('p','', 'No comments selected.'));
+  picks.forEach(r => { const q = el('div','rp-q'); q.append(el('p','',`“${r.c}”`), el('span','',`Guest on the ${fmtFull(r.d)} tour`)); list.append(q); });
+  rp.append(list);
   const today = iso(new Date());
   if (PAYLOAD.demo) { rp.append(el('div','rp-foot', `Demo report. The guide and every review are fictional, created to show how the portal works. Generated ${fmtFull(iso(new Date()))}.`)); return; }
   rp.append(el('div','rp-foot', `Source: the Welcome & Tour Feedback Survey that visitors complete after a UVA admission tour, ${fmtFull(D.reviews[0]?.d || D.asof)} to ${fmtFull(D.asof)}. ` +
-    `Counts include every response naming this guide. The guide chose which comments to show. Generated ${fmtFull(today)}.`));
+    `The guide chose which comments to include. Generated ${fmtFull(today)}.`));
 }
+function reportName() { return ($('#rp-name-in').value || '').trim() || D.name; }
 $('#report-btn').onclick = () => {
   buildReport();
-  const prev = document.title; document.title = `${D.name.replace(/[^A-Za-z]+/g,'_').replace(/_$/,'')}_Tour_Feedback_Report`;
+  const prev = document.title; document.title = `${reportName().replace(/[^A-Za-z]+/g,'_').replace(/^_|_$/g,'')}_Tour_Feedback_Report`;
   toast('In the print window, choose “Save as PDF” as the destination.');
   setTimeout(() => { try { window.print(); } catch (e) {} document.title = prev; }, 350);
 };
